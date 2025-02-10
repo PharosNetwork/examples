@@ -1,0 +1,12 @@
+[submodule "nft/foundry/contract/lib/openzeppelin-contracts"]
+	path = nft/foundry/contract/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
+[submodule "token/foundry/contract/lib/openzeppelin-contracts"]
+	path = token/foundry/contract/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
+[submodule "dapp/foundry/contract/lib/openzeppelin-contracts"]
+	path = dapp/foundry/contract/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
+[submodule "uniswap/foundry/contract/lib/openzeppelin-contracts"]
+	path = uniswap/foundry/contract/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
