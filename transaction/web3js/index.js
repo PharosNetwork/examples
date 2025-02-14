@@ -1,7 +1,7 @@
 const Web3 = require("web3");
 
 // Connect to Pharos Testnet
-const web3 = new Web3.Web3("https://devnet.dplabs-internal.com");
+const web3 = new Web3.Web3("<PHAROS_RPC_URL>");
 
 // Your wallet private key (for testnet only, never expose this in production)
 const privateKey = "0xfcfc69bd0056a2592e1f46cfba8264d8918fe98ecf5a2ef43aaa4ed1463725e1";

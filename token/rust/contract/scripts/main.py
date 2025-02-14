@@ -1,6 +1,6 @@
 from web3 import Web3
 
-RPC_URL = "https://devnet.dplabs-internal.com"
+RPC_URL = "<PHAROS_RPC_URL>"
 CONTRACT_ADDRESS = Web3.to_checksum_address("0x8ca06d75562be39f645b3b1ead98b15ddfd8c06f")
 PRIVATE_KEY = "0xfcfc69bd0056a2592e1f46cfba8264d8918fe98ecf5a2ef43aaa4ed1463725e1"
 

@@ -1,7 +1,7 @@
 const { ethers } = require("ethers");
 
 // Connect to Pharos Testnet
-const provider = new ethers.JsonRpcProvider("https://devnet.dplabs-internal.com");
+const provider = new ethers.JsonRpcProvider("<PHAROS_RPC_URL>");
 
 // Your wallet private key (for testnet only, never expose this in production)
 const privateKey = "0xfcfc69bd0056a2592e1f46cfba8264d8918fe98ecf5a2ef43aaa4ed1463725e1";

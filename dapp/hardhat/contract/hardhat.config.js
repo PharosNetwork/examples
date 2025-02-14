@@ -5,7 +5,7 @@ module.exports = {
   solidity: "0.8.28",
   networks: {
     pharos: {
-      url: "https://devnet.dplabs-internal.com",
+      url: "<PHAROS_RPC_URL>",
       accounts: [vars.get("PRIVATE_KEY")],
     },
   },
