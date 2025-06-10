@@ -7,13 +7,13 @@ contract WPHRS is ERC20, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
     bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE");
     
-    constructor(address admin, address minter, address burner) ERC20("Wrapped PHRS", "PHRS") { 
+    constructor(address admin, address minter, address burner) ERC20("Wrapped PHRS", "WPHRS") { 
         _grantRole(MINTER_ROLE, minter);
         _grantRole(BURNER_ROLE, burner); 
         _grantRole(DEFAULT_ADMIN_ROLE, admin); 
     } 
         
-    function decimals() public pure override returns (uint8) { return 0; } 
+    function decimals() public pure override returns (uint8) { return 18; } 
     function mint(address to, uint256 amount) public onlyRole(MINTER_ROLE) { _mint(to, amount); }
     function burn(address from, uint256 amount) public onlyRole(BURNER_ROLE) { _burn(from, amount); }
 }
