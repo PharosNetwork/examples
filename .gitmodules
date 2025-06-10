@@ -1,0 +1,3 @@
+[submodule "token/foundry/contract/lib/openzeppelin-contracts"]
+	path = token/foundry/contract/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
