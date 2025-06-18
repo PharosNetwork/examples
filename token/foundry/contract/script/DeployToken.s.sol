@@ -4,10 +4,14 @@ import {USDC} from "../src/USDC.sol";
 import {USDT} from "../src/USDT.sol";
 import {WPHRS} from "../src/WPHRS.sol";
 import {WETH} from "../src/WETH.sol";
+import {WBTC} from "../src/WBTC.sol";
 
 contract DeployToken is Script {
     USDC public usdc;
     USDT public usdt;
+    WPHRS public wphrs;
+    WETH public weth;
+    WBTC public wbtc;
 
     function run() external {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
@@ -15,13 +19,8 @@ contract DeployToken is Script {
         address admin = tx.origin;
         console.log("admin address is", admin);
 
-        address addr1 = address(0xAABB);
-        address addr2 = address(0xCCDD);
-        uint256 amount = 1000000000 ether;
-
-        usdc = new USDC(admin, admin, admin);
-        usdc.mint(addr1, amount);
-        usdc.mint(addr2, amount);
+        wbtc = new WBTC();
+        weth = new WETH();
 
         vm.stopBroadcast();
     }
