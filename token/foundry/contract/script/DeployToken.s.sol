@@ -21,6 +21,7 @@ contract DeployToken is Script {
 
         wbtc = new WBTC();
         weth = new WETH();
+        wphrs = new WPHRS();
 
         vm.stopBroadcast();
     }
