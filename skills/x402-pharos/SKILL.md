@@ -1,6 +1,6 @@
 ---
 name: x402-pharos
-description: x402 payment protocol for Pharos testnet. Use when building paid APIs, monetizing endpoints, or integrating crypto payments on Pharos. Triggers on "x402 pharos", "paid API pharos", "pharos payment", "payment gateway pharos".
+description: x402 payment protocol for Pharos (mainnet & testnet). Use when building paid APIs, monetizing endpoints, or integrating crypto payments on Pharos. Triggers on "x402 pharos", "paid API pharos", "pharos payment", "payment gateway pharos".
 license: MIT
 metadata:
   author: antdigital
@@ -9,19 +9,23 @@ metadata:
 
 # x402 Pharos Payment Protocol
 
-x402 is an open standard for HTTP-native payments, adapted for Pharos testnet.
+x402 is an open standard for HTTP-native payments, adapted for Pharos. This skill supports both **Pharos Pacific Mainnet** and **Pharos Atlantic Testnet** — default to mainnet unless the user asks for testnet.
 
 ## Pharos Network
 
-- **Chain ID**: 688689
-- **RPC URL**: https://atlantic.dplabs-internal.com
-- **USDC Address**: 0xYourTokenAddress (provided by user)
-- **Network Identifier**: `eip155:688689`
-- **Facilitator URL**: need provided by user
+| Parameter | Pacific Mainnet (default) | Atlantic Testnet |
+| --------- | ------------------------- | ---------------- |
+| Chain ID | 1672 | 688689 |
+| Network Identifier | `eip155:1672` | `eip155:688689` |
+| RPC URL | https://rpc.pharos.xyz | https://atlantic.dplabs-internal.com |
+| USDC Address | 0xYourTokenAddress (provided by user) | 0xYourTokenAddress (provided by user) |
+| Facilitator URL | provided by user | provided by user |
+
+> **Which network to use:** Use **Pacific Mainnet (1672)** by default. Only switch to **Atlantic Testnet (688689)** when the user explicitly asks to build/test on testnet. When generating code, substitute the matching Chain ID, Network Identifier, and RPC URL from the table above — everything else stays the same.
 
 ## When to Use
 
-- Building paid APIs on Pharos testnet
+- Building paid APIs on Pharos (mainnet or testnet)
 - Adding payment requirements to existing services
 - Creating AI agents that can pay for API access using USDC
 - Integrating crypto payments into web applications on Pharos
@@ -51,7 +55,7 @@ PORT=4021
 # Network configuration
 FACILITATOR_URL=http://xxx your facilitator url
 
-# USDC address (Pharos testnet)
+# USDC address (Pharos — mainnet by default; use the testnet value from the Pharos Network table at the top if targeting testnet)
 USDC_ADDRESS=0xYourTokenAddress
 
 # USDC name (optional)
@@ -124,6 +128,8 @@ npx tsx client.ts http://localhost:4021/data
 
 ## Complete Code Examples
 
+> The examples below target **Pacific Mainnet** (`eip155:1672`). To target **Atlantic Testnet**, replace every `eip155:1672` with `eip155:688689`, `chainId: 1672` with `688689`, `pharos-mainnet` with `pharos-testnet`, and the `rpcUrl` with `https://atlantic.dplabs-internal.com` — see the network table above.
+
 ### Server (Seller) - Monetize Your API
 
 ```typescript
@@ -170,7 +176,7 @@ const evmScheme = new ExactEvmScheme();
 
 // Register custom USDC configuration for Pharos network
 evmScheme.registerMoneyParser(async (amount, network) => {
-  if (network === "eip155:688689") {
+  if (network === "eip155:1672") {
     return {
       amount: (amount * 1e6).toString(), // USDC 6 decimals
       asset: usdcAddress,
@@ -186,7 +192,7 @@ evmScheme.registerMoneyParser(async (amount, network) => {
 
 // Register EVM scheme
 resourceServer.register(
-  "eip155:688689",
+  "eip155:1672",
   evmScheme
 );
 
@@ -205,7 +211,7 @@ app.use(
         accepts: {
           scheme: "exact",
           price: "0.001",
-          network: "eip155:688689",
+          network: "eip155:1672",
           payTo: payToAddress,
         },
         description: "Random data service",
@@ -215,7 +221,7 @@ app.use(
         accepts: {
           scheme: "exact",
           price: "0.002",
-          network: "eip155:688689",
+          network: "eip155:1672",
           payTo: payToAddress,
         },
         description: "Weather data service",
@@ -225,7 +231,7 @@ app.use(
         accepts: {
           scheme: "exact",
           price: "0.005",
-          network: "eip155:688689",
+          network: "eip155:1672",
           payTo: payToAddress,
         },
         description: "AI generation service",
@@ -241,8 +247,8 @@ app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
     timestamp: new Date().toISOString(),
-    network: "pharos-testnet",
-    chainId: 688689,
+    network: "pharos-mainnet",
+    chainId: 1672,
     usdcAddress: usdcAddress,
     payToAddress: payToAddress,
   });
@@ -255,12 +261,12 @@ app.get("/data", (req, res) => {
     data: {
       timestamp: Date.now(),
       random: Math.random(),
-      network: "pharos-testnet",
-      chainId: 688689,
+      network: "pharos-mainnet",
+      chainId: 1672,
     },
     payment: {
       price: "0.001 USDC",
-      network: "eip155:688689",
+      network: "eip155:1672",
     },
   });
 });
@@ -283,7 +289,7 @@ app.get("/weather/:city", (req, res) => {
     weather: weatherData,
     payment: {
       price: "0.002 USDC",
-      network: "eip155:688689",
+      network: "eip155:1672",
     },
   });
 });
@@ -310,7 +316,7 @@ app.post("/generate", (req, res) => {
     generated,
     payment: {
       price: "0.005 USDC",
-      network: "eip155:688689",
+      network: "eip155:1672",
     },
   });
 });
@@ -319,9 +325,9 @@ app.post("/generate", (req, res) => {
 app.get("/config", (req, res) => {
   res.json({
     network: {
-      name: "pharos-testnet",
-      chainId: 688689,
-      rpcUrl: "https://atlantic.dplabs-internal.com",
+      name: "pharos-mainnet",
+      chainId: 1672,
+      rpcUrl: "https://rpc.pharos.xyz",
       usdcAddress: usdcAddress,
       facilitatorUrl: facilitatorUrl,
     },
@@ -388,7 +394,7 @@ const signer = privateKeyToAccount(privateKey as `0x${string}`);
 const client = new x402Client();
 
 // Register EVM scheme
-client.register("eip155:688689", new ExactEvmScheme(signer))
+client.register("eip155:1672", new ExactEvmScheme(signer))
 
 // Create fetch with payment
 const fetchWithPayment = wrapFetchWithPayment(fetch, client);
@@ -454,7 +460,7 @@ main().catch(console.error);
     accepts: (req) => ({
       scheme: "exact",
       price: req.params.model === "gpt4" ? "0.10" : "0.01",
-      network: "eip155:688689",
+      network: "eip155:1672",
       payTo: payToAddress,
     }),
   },
@@ -478,5 +484,5 @@ main().catch(console.error);
 ## Resources
 
 - **x402 Docs**: https://docs.x402.org
-- **Pharos Docs**: https://docs.pharosnetwork.io
+- **Pharos Docs**: https://docs.pharos.xyz
 - **x402 GitHub**: https://github.com/coinbase/x402
