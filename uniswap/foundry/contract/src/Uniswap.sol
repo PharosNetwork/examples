@@ -33,7 +33,7 @@ contract Uniswap {
     }
 
     function swapAToB(uint256 amountA) external {
-        uint256 amountB = (amountA * reserveB) / reserveA;
+        uint256 amountB = (amountA * reserveB) / (reserveA + amountA);
         require(IERC20(tokenA).transferFrom(msg.sender, address(this), amountA), "Transfer failed");
         require(IERC20(tokenB).transfer(msg.sender, amountB), "Transfer failed");
 
@@ -42,7 +42,7 @@ contract Uniswap {
     }
 
     function swapBToA(uint256 amountB) external {
-        uint256 amountA = (amountB * reserveA) / reserveB;
+        uint256 amountA = (amountB * reserveA) / (reserveB + amountB);
         require(IERC20(tokenB).transferFrom(msg.sender, address(this), amountB), "Transfer failed");
         require(IERC20(tokenA).transfer(msg.sender, amountA), "Transfer failed");
 
