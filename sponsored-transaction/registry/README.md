@@ -4,9 +4,12 @@ Reference contract for the Sponsored Transactions EIP draft (`TX_TYPE 0x53`). It
 balance payers lock to fund sponsored gas. The protocol reads the vault slots when it validates a
 sponsored transaction, and debits `lockBalance` once per block during settlement.
 
-This version is the one the EIP pins by address. It has no owner, no upgrade path, and no pause,
-and it is compiled for the `paris` EVM so that it deploys on chains without `PUSH0`. Pharos runs its
-own upgradeable deployment with a governed withdrawal delay; that instance is not this contract.
+This is the EIP's canonical registry. Its address is the Ethereum value of
+`SPONSOR_REGISTRY_ADDRESS` and the default the EIP recommends for other chains. It has no owner, no
+upgrade path, and no pause, and it is compiled for the `paris` EVM so that it deploys on chains
+without `PUSH0`. Chains that cannot use it may run their own registry if it meets the EIP's
+registry requirements; Pharos does this with an upgradeable registry and a governed withdrawal
+delay.
 
 | | |
 | --- | --- |
