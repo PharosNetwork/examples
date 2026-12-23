@@ -11,7 +11,7 @@ without `PUSH0`. Chains that cannot use it may run their own registry if it meet
 registry requirements; Pharos does this with an upgradeable registry and a governed withdrawal
 delay.
 
-| | |
+| Field | Value |
 | --- | --- |
 | Address | `0xd0D3FDD3135Cd9D726A17024942922c079D24581` |
 | Deployer (keyless) | `0x459546D8485aa456A608c896f879D845CD96A430` |
